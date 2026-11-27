@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@300;400;500;600;700&display=swap');
+:root{--paper:#fff;--ink:#050505;--red:#e84b50;--line:#111;--font:"Lexend Exa",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.project-page{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.project-page .page-shell{width:100%;min-height:100svh;display:flex;flex-direction:column;padding:clamp(42px,5.4vw,82px) 5.2vw 30px}
+.page-title{margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:clamp(30px,4.3vw,64px);font-weight:600;line-height:1.28;letter-spacing:.28em;text-align:center;white-space:nowrap;padding-right:.02em}
+.page-title .title-line{display:block}
+.page-title .title-cursor{position:absolute;left:calc(100% + .32em);top:50%;transform:translateY(-50%);width:clamp(5px,.52vw,8px);height:1.22em;background:#000}
+.project-list{width:100%;max-width:1440px;margin:clamp(68px,7.5vw,118px) auto 0;display:flex;flex-direction:column;gap:clamp(24px,3.6vw,55px)}
+.project-row{position:relative;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;min-height:clamp(64px,6.3vw,98px);padding:clamp(8px,1.05vw,16px) clamp(10px,1.05vw,16px);border:1px solid transparent;border-radius:0;outline:none;transition:border-color .22s ease,background-color .22s ease;isolation:isolate;animation:rowEnter .68s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--row-index)*95ms)}
+.project-row:nth-child(odd){--row-from:-42px}
+.project-row:nth-child(even){--row-from:42px}
+.project-row:hover,.project-row:focus-visible{border-color:var(--red);outline:none}
+.project-row:focus-visible{box-shadow:0 0 0 1px var(--red)}
+.project-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;transform-origin:left center;transition:transform .24s ease}
+.project-row:hover .project-info,.project-row:focus-visible .project-info{transform:scale(1.025)}
+.project-number{position:absolute;left:clamp(10px,1.05vw,16px);top:50%;transform:translateY(-50%);width:clamp(42px,4vw,62px);height:clamp(42px,4vw,62px);border:1px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,1.55vw,23px);font-weight:300;letter-spacing:.12em;line-height:1}
+.project-row.has-number .project-info{padding-left:clamp(66px,5.7vw,88px)}
+.project-name{display:block;font-size:clamp(17px,2.12vw,31px);font-weight:500;letter-spacing:.34em;line-height:1.4;text-transform:uppercase;overflow-wrap:anywhere;transition:font-size .24s ease,color .22s ease}
+.project-subtitle{margin-top:1px;font-size:clamp(9px,.82vw,12px);font-weight:500;letter-spacing:.075em;line-height:1.55;text-transform:uppercase}
+.project-keywords{height:100%;min-width:0;border-left:1px solid var(--line);padding-left:clamp(28px,5.6vw,86px);display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;align-content:center;gap:0;font-size:clamp(11px,1.14vw,17px);font-weight:500;letter-spacing:.035em;line-height:1.5}
+.keyword{display:inline-block;white-space:normal;transition:color .12s ease;transform-origin:center}
+.keyword::after{content:" | ";white-space:pre}
+.project-row:hover .keyword,.project-row:focus-visible .keyword{animation:keywordPulse .92s ease-in-out infinite;animation-delay:calc(var(--keyword-index)*.19s)}
+.project-row:hover .keyword::after,.project-row:focus-visible .keyword::after{color:var(--ink)}
+@keyframes keywordPulse{0%,100%{color:#000;transform:scale(1)}45%{color:var(--red);transform:scale(1.055)}}
+@keyframes rowEnter{from{opacity:0;transform:translateX(var(--row-from,0))}to{opacity:1;transform:translateX(0)}}
+.back-home{align-self:center;display:inline-flex;align-items:center;justify-content:center;margin:clamp(50px,6vw,92px) auto 0;padding:12px 17px 13px;border-radius:999px;background:#000;color:#fff;font-size:clamp(10px,.98vw,15px);font-weight:500;letter-spacing:.055em;text-transform:uppercase;white-space:nowrap;transition:transform .22s ease,background .22s ease}
+.back-home:hover,.back-home:focus-visible{background:var(--red);transform:scale(1.04);outline:none}
+.design-page .project-list{gap:clamp(19px,2.45vw,38px)}
+.data-page .project-list{gap:clamp(30px,4.2vw,64px)}
+.thoughts-page .project-list{gap:clamp(28px,3.6vw,55px)}
+@media(min-width:1100px){.project-page .page-shell{padding-left:5.2vw;padding-right:5.2vw}.project-list{max-width:1380px}}
+@media(max-width:900px){.project-page .page-shell{padding:44px 4.5vw 26px}.project-list{margin-top:65px;gap:28px}.project-row{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.project-keywords{padding-left:25px;font-size:clamp(10px,1.5vw,14px)}.project-name{letter-spacing:.25em}.project-row.has-number .project-info{padding-left:58px}.project-number{width:40px;height:40px;font-size:13px}.page-title{font-size:clamp(30px,5.2vw,48px)}}
+@media(max-width:620px){.project-page .page-shell{padding:38px 5vw 24px}.page-title{font-size:clamp(25px,7vw,38px);letter-spacing:.19em}.page-title .title-cursor{width:4px;left:calc(100% + .22em)}.project-list{margin-top:52px;gap:22px}.project-row{grid-template-columns:minmax(0,1fr);gap:15px;padding:13px 12px 15px;min-height:0}.project-info{min-height:43px}.project-row.has-number .project-info{padding-left:52px}.project-number{left:8px;top:17px;transform:none;width:36px;height:36px;font-size:12px}.project-name{font-size:clamp(15px,4.3vw,22px);letter-spacing:.19em}.project-subtitle{font-size:9px}.project-keywords{border-left:0;border-top:1px solid #111;padding:13px 0 0;min-height:40px;font-size:11px;line-height:1.7}.back-home{margin-top:42px;font-size:10px}.design-page .project-list,.data-page .project-list,.thoughts-page .project-list{gap:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Layout calibration to match the supplied page frames. */
+.project-page .page-shell{padding-left:4.2vw;padding-right:4.2vw}
+.page-title{font-size:clamp(32px,3.9vw,60px);line-height:1.1}
+.project-row{min-height:clamp(64px,4.5vw,70px);padding-left:16px;padding-right:16px}
+.project-number{left:0;width:clamp(44px,3.4vw,54px);height:clamp(44px,3.4vw,54px)}
+.project-row.has-number .project-info{padding-left:clamp(64px,4.8vw,74px)}
+.design-page .project-list{margin-top:clamp(48px,4.5vw,70px);gap:clamp(24px,2.45vw,38px)}
+.design-page .project-row{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.data-page .page-shell{padding-left:5vw;padding-right:5vw}
+.data-page .project-list{margin-top:clamp(58px,4.5vw,70px)}
+@media(max-width:620px){
+ .project-page .page-shell{padding-left:5vw;padding-right:5vw}
+ .project-number{left:0}
+ .project-row.has-number .project-info{padding-left:52px}
+ .design-page .project-row{grid-template-columns:minmax(0,1fr)}
+ .data-page .page-shell{padding-left:5vw;padding-right:5vw}
+}
+.page-title{width:max-content;max-width:95vw;align-self:center}
+/* Heading alignment correction: cursor aligns with the existing keyword divider. */
+.page-title{width:100%;max-width:1380px;align-self:center;margin:0 auto;display:block;text-align:right;padding-right:calc(100% - (16px + (100% - 32px)*.58) + .32em)}
+.page-title .title-line{text-align:right}
+.page-title .title-cursor{left:calc(16px + (100% - 32px)*.58 - clamp(5px,.52vw,8px));}
+.design-page .page-title{padding-right:calc(100% - (16px + (100% - 32px)*.44) + .32em)}
+.design-page .page-title .title-cursor{left:calc(16px + (100% - 32px)*.44 - clamp(5px,.52vw,8px))}
+@media(max-width:620px){
+ .page-title{width:max-content;max-width:95vw;display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-right:.02em}
+ .page-title .title-line{width:max-content;margin-left:0;margin-right:0;text-align:right}
+ .page-title .title-cursor{left:calc(100% + .22em)}
+}
+
+/* Final heading-only correction: right-align each title line to the cursor. */
+.page-title .title-line{width:max-content;margin-left:auto;text-align:right}
+.page-title .title-line:nth-child(1),.page-title .title-line:nth-child(2){margin-right:calc(100% - (16px + (100% - 32px)*.58 - clamp(5px,.52vw,8px) - .32em))}
+.design-page .page-title .title-line:nth-child(1),.design-page .page-title .title-line:nth-child(2){margin-right:calc(100% - (16px + (100% - 32px)*.44 - clamp(5px,.52vw,8px) - .32em))}
+@media(max-width:620px){.page-title .title-line{margin-right:0;margin-left:0}}
+
+/* Final Data and Analysis heading adjustment: align both title lines on the left. */
+.data-page .page-title .title-line{margin-left:0;margin-right:auto;text-align:left}
